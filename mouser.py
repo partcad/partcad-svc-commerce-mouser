@@ -6,7 +6,7 @@
 """Mouser as a PartCAD store and a searchable catalogue, through Mouser's Search API.
 
 One script serves both of the package's plugins: the store provider 'mouser'
-(PartCAD asks it 'avail' and 'quote') and the repository 'mouser_repo' behind
+(PartCAD asks it 'avail', 'quote' and 'open') and the repository 'mouser_repo' behind
 //pub/svc/commerce/mouser/products (PartCAD asks it 'get'). What the two answer
 is distributor.py's; what this says is how Mouser is asked.
 
@@ -80,6 +80,8 @@ class Mouser(d.Distributor):
     PACKAGE = "//pub/svc/commerce/mouser"
     STORE = "mouser"
     CATALOGUE = "mouser_repo"
+    # Takes Mouser's numbers and manufacturers'.
+    SEARCH = WEB + "/c/?q="
     CREDENTIALS = {"api_key": "MOUSER_API_KEY"}
     LOGIN_INSTRUCTIONS = (
         "Mouser's Search API takes a key of your own, which is free: sign in to My Mouser at https://www.mouser.com, "
@@ -223,5 +225,5 @@ class Mouser(d.Distributor):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("get", "login", "avail", "quote", "caps", "order"):
+if __name__ in ("get", "login", "avail", "quote", "caps", "order", "open"):
     output = d.run(Mouser, __name__, globals().get("request") or {}, globals().get("partcad_login"))
