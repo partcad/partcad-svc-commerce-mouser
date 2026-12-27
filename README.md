@@ -42,7 +42,8 @@ pc supply open -p //pub/svc/commerce/mouser:mouser :my-op-amp
 
 opens mouser.com's search for the part, by Mouser's number or its manufacturer's, in the browser
 `pc login` uses. **Find in...** on a part in PartCAD's editor extension does the same. Without a
-part, mouser.com itself opens. This takes no API key, and needs a PartCAD newer than 0.10.152.
+part, mouser.com itself opens. This takes no API key, and needs a PartCAD that has
+`pc supply open`.
 
 ## How Mouser is asked
 
