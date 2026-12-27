@@ -36,6 +36,15 @@ pc supply quote --provider //pub/svc/commerce/mouser:mouser :my-op-amp#10
 pc supply quote --provider //pub/svc/commerce/mouser:mouser //pub/svc/commerce/octopart/products:BAV99~nexperia#100
 ```
 
+```shell
+pc supply open -p //pub/svc/commerce/mouser:mouser :my-op-amp
+```
+
+opens mouser.com's search for the part, by Mouser's number or its manufacturer's, in the browser
+`pc login` uses. **Find in...** on a part in PartCAD's editor extension does the same. Without a
+part, mouser.com itself opens. This takes no API key, and needs a PartCAD that has
+`pc supply open`.
+
 ## How Mouser is asked
 
 | What PartCAD asks | Mouser Search API |
@@ -56,7 +65,7 @@ A failure is a 200 with `Errors` in it, which is said and not kept. Prices are r
 * Mouser's API terms license its data for display in your application; keys are your own.
 
 Not yet run against the live API: the tests answer it from a table in the shapes of Mouser's
-Swagger.
+Swagger. The address of mouser.com's search was not checked either: the site answers no script.
 
 ## Tests
 

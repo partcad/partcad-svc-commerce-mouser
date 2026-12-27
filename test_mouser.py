@@ -181,6 +181,23 @@ def test_without_a_key_nothing_is_asked(mouser, capsys):
     assert made.http.request.asked == []
 
 
+def _opened(**item):
+    """What the script answers 'open' with, run the way PartCAD runs it, with nobody logged in."""
+    request = dict(item, parameters={})
+    return runpy.run_path(os.path.join(_HERE, "mouser.py"), {"request": request}, run_name="open")["output"]
+
+
+def test_open_is_mousers_own_search():
+    assert _opened() == {"url": "https://www.mouser.com"}
+    assert _opened(vendor="mouser", sku="595-LM358DR") == {
+        "url": "https://www.mouser.com/c/?q=595-LM358DR",
+        "message": "Mouser's search for 595-LM358DR",
+    }
+    # A manufacturer's number is searched for alike.
+    said = _opened(vendor="Analog Devices", sku="LT1013CN8#PBF")
+    assert said["url"] == "https://www.mouser.com/c/?q=LT1013CN8%23PBF"
+
+
 def test_partcad_runs_it_and_reads_the_answer_from_output():
     result = runpy.run_path(
         os.path.join(_HERE, "mouser.py"), init_globals={"request": {"key": "meta", "parameters": {}}}, run_name="get"
